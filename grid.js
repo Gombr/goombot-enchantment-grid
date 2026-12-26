@@ -42,8 +42,9 @@ $('#search').oninput = listCards;
 $('#search').onkeydown = event => {
   if (event.key !== 'Enter' || event.isComposing || event.repeat) return;
   const term = event.currentTarget.value.trim().toLowerCase();
-  const match = Array.from(document.querySelectorAll('#list button'))
-    .find(button => button.textContent.toLowerCase() === term);
+  const results = Array.from(document.querySelectorAll('#list button'));
+  const match = results.length === 1 ? results[0]
+    : results.find(button => button.textContent.toLowerCase() === term);
   if (match) {
     event.preventDefault();
     match.click();
