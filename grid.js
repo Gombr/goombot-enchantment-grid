@@ -39,6 +39,16 @@ function listCards() {
   if (!matches.length) list.textContent = 'No matching cards';
 }
 $('#search').oninput = listCards;
+$('#search').onkeydown = event => {
+  if (event.key !== 'Enter' || event.isComposing || event.repeat) return;
+  const term = event.currentTarget.value.trim().toLowerCase();
+  const match = Array.from(document.querySelectorAll('#list button'))
+    .find(button => button.textContent.toLowerCase() === term);
+  if (match) {
+    event.preventDefault();
+    match.click();
+  }
+};
 for (const tab of document.querySelectorAll('nav button')) {
   tab.setAttribute('aria-label', +tab.dataset.season ? 'Season '+tab.dataset.season : 'All seasons');
   tab.setAttribute('aria-pressed',+tab.dataset.season === season);
